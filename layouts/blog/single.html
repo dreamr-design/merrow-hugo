@@ -1,0 +1,27 @@
+{{ define "main" }}
+<main id="main">
+    <article class="post">
+      <header class="post-head">
+        <div class="container post-narrow">
+          <p class="kicker">The Avenue Letter &middot; Merrow &amp; Lisle</p>
+          <h1>{{ .Title }}</h1>
+          <p class="post-meta"><span>From Greenwich Avenue</span><span>{{ .Date.Format "January 2, 2006" }}</span></p>
+        </div>
+      </header>
+
+      <div class="container post-wide">
+        <figure class="window post-lead">
+          <img src="{{ printf "assets/%s" .Params.cover | relURL }}" width="1200" height="800" alt="{{ .Params.alt }}">
+        </figure>
+      </div>
+
+      <div class="container post-narrow">
+        <div class="post-body">
+          {{ .Content }}
+        </div>
+
+        <p class="post-back"><a class="link-arrow" href="{{ "blog/" | relURL }}">Back to the Journal</a></p>
+      </div>
+    </article>
+  </main>
+{{- end }}

@@ -1,0 +1,40 @@
+{{ define "main" }}
+<main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <p class="kicker">Journal</p>
+          <h1>The Avenue Letter, <span class="accent">from six principals.</span></h1>
+        </div>
+        <p class="lead">Notes on selling, buying and keeping remarkable houses on the Gold Coast, written at our desks on Greenwich Avenue and Church Lane. One letter every six weeks or so, never a market forecast.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="letters-title">
+      <div class="container">
+        <h2 id="letters-title" class="sr-only">Latest letters</h2>
+        <div class="post-list">
+          {{- range (.Paginate .Pages).Pages }}
+            <article class="post-card">
+              <figure class="post-card-photo">
+                <img src="{{ printf "assets/%s" .Params.cover | relURL }}" width="1200" height="800" loading="lazy" alt="{{ .Params.alt }}">
+                <span class="plate">Letter</span>
+              </figure>
+              <div class="post-card-body">
+                <p class="dossier-place">From Greenwich Avenue</p>
+                <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                <p class="post-card-excerpt">{{ .Description }}</p>
+                <p class="post-card-by"><span>Merrow &amp; Lisle</span><span class="post-date">{{ .Date.Format "January 2, 2006" }}</span></p>
+              </div>
+            </article>
+          {{- end }}
+        </div>
+
+        <nav class="pagination" aria-label="Blog pages">
+          {{- if .Paginator.HasPrev }}<a class="pagination-step" href="{{ .Paginator.Prev.URL }}">&larr; Newer letters</a>{{- end }}
+          {{- if .Paginator.HasNext }}<a class="pagination-step pagination-older" href="{{ .Paginator.Next.URL }}">Older letters &rarr;</a>{{- end }}
+        </nav>
+      </div>
+    </section>
+  </main>
+{{- end }}
