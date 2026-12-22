@@ -1,8 +1,8 @@
 name = "Merrow"
 license = "Custom, see LICENSE.md"
-licenselink = "https://dreamr-design.github.io/dreamr-web/license"
+licenselink = "https://dreamrdesign.com/license"
 description = "Merrow & Lisle Private Real Estate, a fictional six-principal brokerage on the Connecticut Gold Coast (Greenwich, Darien, Westport) since 1998, selling a few remarkable houses a year, many off-market, under four published mandates: Buyer Search, Private Treaty, Signature Listing and Estate Mandate."
-homepage = "https://dreamr-design.github.io/dreamr-web"
+homepage = "https://dreamrdesign.com"
 tags = ["real-estate", "luxury", "brokerage", "listings", "property", "editorial", "serif"]
 features = ["responsive", "forms", "ai-chat"]
 min_version = "0.128.0"
